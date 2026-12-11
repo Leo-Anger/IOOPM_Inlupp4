@@ -10,12 +10,18 @@ public class NamedConstant extends Constant {
         this.name = name;
     }
 
+    @Override
     public String toString() {
         return name;
     }
 
+    @Override
     public String getName() {
-        
         return this.name;
+    }
+
+    @Override
+    public boolean isNamedConstant() {
+        return true;
     }
 }

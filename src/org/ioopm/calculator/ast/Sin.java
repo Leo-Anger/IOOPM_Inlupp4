@@ -12,12 +12,8 @@ public class Sin extends Unary{
         return "Sin";
     }
 
-    public SymbolicExpression eval(HashMap<Variable, SymbolicExpression> vars) {
-        SymbolicExpression arg = this.getParam().eval(vars);
-        if (arg.isConstant()) {
-            return new Constant(Math.sin((arg).getValue()));
-        } else {
-            return new Sin(arg);
-        }
+    @Override
+    public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
     }
 }

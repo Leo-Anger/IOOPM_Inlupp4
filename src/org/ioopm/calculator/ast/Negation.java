@@ -20,12 +20,8 @@ public class Negation extends Unary{
         return "-(" + getParam().toString() + ")";
     }
 
-    public SymbolicExpression eval(HashMap<Variable, SymbolicExpression> vars) {
-        SymbolicExpression arg = this.getParam().eval(vars);
-        if (arg.isConstant()) {
-            return new Constant((arg).getValue() * -1);
-        } else {
-            return new Negation(arg);
-        }
+    @Override
+    public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
     }
 }

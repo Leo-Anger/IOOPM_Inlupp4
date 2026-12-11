@@ -6,11 +6,8 @@ public abstract class Command extends SymbolicExpression{
         super(name);
     }
 
+    @Override
     public boolean isCommand() {
         return true;
-    }
-
-    public SymbolicExpression eval(HashMap<Variable, SymbolicExpression> vars) {
-        throw new RuntimeException("Cannot evaluate a command");
     }
 }

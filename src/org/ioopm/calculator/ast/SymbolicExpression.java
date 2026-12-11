@@ -27,6 +27,10 @@ public abstract class SymbolicExpression {
         return false;
     }
 
+    public boolean isNamedConstant() {
+        return false;
+    }
+
     public String getName() {
         throw new RuntimeException("getName() called on expression with no operator");
     }
@@ -43,10 +47,7 @@ public abstract class SymbolicExpression {
         throw new RuntimeException("Expression is not a constant");
     }
 
-    /**
-     * Evaluates the given SymbolicExpression, returning a simplified AST.
-     * @return a simplified SymbolicExpression to be interpreted by the main loop.
-     * @throws IllegalAssignmentException If assignment operations is attempted to a non-variable.
-     */
-    public abstract SymbolicExpression eval(HashMap<Variable, SymbolicExpression> vars);
+    public SymbolicExpression accept(Visitor v) {
+        throw new RuntimeException("accept() called on expression with no operator");
+    }
 }

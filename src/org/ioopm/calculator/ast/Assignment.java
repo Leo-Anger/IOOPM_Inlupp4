@@ -14,12 +14,8 @@ public class Assignment extends Binary{
         return "=";
     }
 
-    public SymbolicExpression eval(HashMap<Variable, SymbolicExpression> vars) {
-        if (!getRhs().isVariable()) {
-            throw new IllegalAssignmentException("Cannot assign a value to non-variables");
-        }
-        SymbolicExpression arg1 = getLhs().eval(vars);
-        vars.put((Variable)getRhs(), arg1);
-        return arg1;
+    @Override
+    public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
     }
 }

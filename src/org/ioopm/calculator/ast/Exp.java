@@ -12,12 +12,8 @@ public class Exp extends Unary{
         return "Exp";
     }
 
-    public SymbolicExpression eval(HashMap<Variable, SymbolicExpression> vars) {
-        SymbolicExpression arg = this.getParam().eval(vars);
-        if (arg.isConstant()) {
-            return new Constant(Math.exp(arg.getValue()));
-        } else {
-            return new Exp(arg);
-        }
+    @Override
+    public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
     }
 }

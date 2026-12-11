@@ -60,20 +60,38 @@ class Calculator {
             }
             //#endregion
             else {
-                SymbolicExpression ans;
-                try {
-                    ans = next.eval(vars);
-                } catch(StackOverflowError e) {
-                    System.out.println("Created an infinite (or close to infinite) loop");
-                    overrideHashMap(vars, varsBackup);
-                    continue;
-                }
-                vars.put(new Variable("ans"), ans);
-                System.out.println("$$$: " + ans);
-                totalEvals++;
-                if (ans.isConstant()){
-                    totalSuccessfulEvals++;
-                }
+                    NamedConstantChecker namedChecker = new NamedConstantChecker();
+                    ReassignmentChecker reassignChecker = new ReassignmentChecker();
+                    EvaluationVisitor evaluator = new EvaluationVisitor();
+                    
+                    SymbolicExpression ans;
+                    if(namedChecker.check(next)){
+                        if(reassignChecker.check(next)){
+                            ans = evaluator.evaluate(next, vars);
+
+                            vars.put(new Variable("ans"), ans);
+                            System.out.println("$$$: " + ans);
+                            totalEvals++;
+                            if (ans.isConstant()){
+                                totalSuccessfulEvals++;
+                            }
+                        }
+                        else {
+                            System.out.println("Can't reassign variables mid-expression:");
+                            overrideHashMap(vars, varsBackup);
+                        }
+
+                    }
+                    else {
+                        System.out.println("Can't assign value to named constants!");
+
+                        for (Assignment a : namedChecker.illegalAssignments) {
+                            System.out.println("   " + a.getRhs());
+                        }
+                        overrideHashMap(vars, varsBackup);
+                    }
+                    //continue;
+
             }
 
          System.out.print("\n\n");
@@ -81,11 +99,9 @@ class Calculator {
         System.out.println("Program exited!");
         System.out.println("Total evaluations: "+ totalEvals);
         System.out.println("Total finished evaluations: "+ totalSuccessfulEvals);
-
     }
     private static void overrideHashMap(Environment vars, Environment replacer){
         vars.clear();
         vars.putAll(replacer);
     }
 }
-

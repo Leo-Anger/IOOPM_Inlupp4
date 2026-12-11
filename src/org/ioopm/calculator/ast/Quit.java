@@ -11,4 +11,9 @@ public class Quit extends Command {
         return theInstance;
     }
 
+    @Override
+    public SymbolicExpression accept(Visitor v) {
+        throw new RuntimeException("accept() called on a command");
+    }
+
 }

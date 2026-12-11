@@ -13,14 +13,9 @@ public class Subtraction extends Binary {
         return "-";
     }
 
-    public SymbolicExpression eval(HashMap<Variable, SymbolicExpression> vars) {
-        SymbolicExpression arg1 = getLhs().eval(vars);
-        SymbolicExpression arg2 = getRhs().eval(vars);
-        if (arg1.isConstant() && arg2.isConstant()) {
-            return new Constant(arg1.getValue() - arg2.getValue());
-        } else {
-            return new Subtraction(arg1, arg2);
-        }
+    @Override
+    public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
     }
     
     public String toString() {

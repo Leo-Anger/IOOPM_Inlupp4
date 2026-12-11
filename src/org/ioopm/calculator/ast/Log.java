@@ -13,12 +13,8 @@ public class Log extends Unary{
         return "Log";
     }
 
-    public SymbolicExpression eval(HashMap<Variable, SymbolicExpression> vars) {
-        SymbolicExpression arg = this.getParam().eval(vars);
-        if (arg.isConstant()) {
-            return new Constant(Math.log((arg).getValue()));
-        } else {
-            return new Log(arg);
-        }
+    @Override
+    public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
     }
 }

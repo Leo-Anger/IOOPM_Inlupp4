@@ -1,7 +1,7 @@
 package org.ioopm.calculator.ast;
 import java.util.HashMap;
 
-public class Variable extends Atom{
+public class Variable extends Atom implements Comparable<Variable>{
     private String identifier;
     
     public Variable(String identifier) {
@@ -36,15 +36,14 @@ public class Variable extends Atom{
         return this.identifier.equals(other.identifier);
     }
 
-    public SymbolicExpression eval(HashMap<Variable, SymbolicExpression> vars) {
-        if (vars.containsKey(this)) {
-            SymbolicExpression arg = vars.get(this);
-            if (arg.isConstant()){
-                return new Constant(arg.getValue());
-            }
-            return arg;
-        } 
-        return new Variable(identifier);
+    @Override
+    public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
+    }
+
+    @Override
+    public int compareTo(Variable other) {
+        return this.identifier.compareTo(other.identifier);
     }
 
     public int hashCode() {

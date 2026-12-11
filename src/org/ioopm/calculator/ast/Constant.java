@@ -9,7 +9,8 @@ public class Constant extends Atom{
         super("Constant");
         this.value = value;
     }
-
+    
+    @Override
     public boolean isConstant() {
         return true;
     }
@@ -38,8 +39,9 @@ public class Constant extends Atom{
         return this.value == other.value;
     }
 
-    public SymbolicExpression eval(HashMap<Variable, SymbolicExpression> vars) {
-        return new Constant(value);
+    @Override
+    public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
     }
 
     public int hashCode() {

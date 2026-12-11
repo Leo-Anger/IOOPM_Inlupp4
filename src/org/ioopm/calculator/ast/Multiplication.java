@@ -14,15 +14,9 @@ public class Multiplication extends Binary{
     }
 
     @Override
-    public SymbolicExpression eval(HashMap<Variable, SymbolicExpression> vars) {
-        SymbolicExpression arg1 = getLhs().eval(vars);
-        SymbolicExpression arg2 = getRhs().eval(vars);
-        if (arg1.isConstant() && arg2.isConstant()) {
-            return new Constant(arg1.getValue() * arg2.getValue());
-        } else {
-            return new Multiplication(arg1, arg2);
-        }
-    } 
+    public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
+    }
 
     @Override
     public boolean equals(Binary other) {
