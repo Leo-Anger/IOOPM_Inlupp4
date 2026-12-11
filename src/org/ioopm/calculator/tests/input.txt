@@ -1,0 +1,10 @@
+2 + 7
+9 = x
+x * 2
+x
+5 + 3 * 3
+ans + 10
+Vars
+Clear
+Vars
+Quit

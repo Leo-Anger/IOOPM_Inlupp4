@@ -1,4 +1,4 @@
-package org.ioopm.calculator;
+package org.ioopm.calculator.tests;
 import org.ioopm.calculator.ast.*;
 
 import org.junit.jupiter.api.Test;

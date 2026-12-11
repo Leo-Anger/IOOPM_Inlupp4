@@ -1,0 +1,27 @@
+? $$$: 9
+
+
+? $$$: 9
+
+
+? $$$: 18
+
+
+? $$$: 9
+
+
+? $$$: 14
+
+
+? $$$: 24
+
+
+? {ans=24, x=9}
+
+? Environment cleared!
+
+? {}
+
+? Program exited!
+Total evaluations: 6
+Total finished evaluations: 6

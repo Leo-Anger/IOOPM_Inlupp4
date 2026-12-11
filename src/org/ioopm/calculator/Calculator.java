@@ -3,6 +3,7 @@ package org.ioopm.calculator;
 import org.ioopm.calculator.parser.*;
 import org.ioopm.calculator.ast.*;
 import java.io.IOException;
+import java.util.Scanner;
 /// File: ParserDriver.java
 
 class Calculator {
@@ -14,10 +15,11 @@ class Calculator {
         final CalculatorParser cp = new CalculatorParser();
         final Environment vars = new Environment();
         Environment varsBackup = new Environment();
+        Scanner sc = new Scanner(System.in);
         while (true) {
             overrideHashMap(varsBackup, vars);
             System.out.print("? ");
-            String input = System.console().readLine();
+            String input = sc.nextLine();
             SymbolicExpression next;
             try {
                 next = cp.parse(input, vars);

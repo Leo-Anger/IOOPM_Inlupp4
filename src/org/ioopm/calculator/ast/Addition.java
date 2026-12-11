@@ -26,4 +26,21 @@ public class Addition extends Binary{
             return new Addition(arg1, arg2);
         }
     }
+
+    @Override
+    public boolean equals(Binary other) {
+        /// access a private field of other
+        boolean nameEqual = this.getName().equals(other.getName());
+        boolean rhsEqual = getRhs().equals(other.getRhs());
+        boolean lhsEqual;
+        if (rhsEqual == false) {
+            rhsEqual = getRhs().equals(other.getLhs());
+            lhsEqual = getLhs().equals(other.getRhs());
+        }
+        else {
+            lhsEqual = getLhs().equals(other.getLhs());
+        }
+        
+        return nameEqual && rhsEqual && lhsEqual;
+    }
 }
