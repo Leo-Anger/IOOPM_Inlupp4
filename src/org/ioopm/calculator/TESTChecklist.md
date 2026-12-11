@@ -11,11 +11,11 @@
 ## Binary operations
 - [x] AdditionTests
   - 5 + 2 = 7, symbolic addition.
-- [ ] SubtractionTests
+- [x] SubtractionTests
   - 5 − 2 = 3, operand order and parentheses.
-- [ ] MultiplicationTests
+- [x] MultiplicationTests
   - 5 × 2 = 10, operator precedence.
-- [ ] DivisionTests
+- [x] DivisionTests
   - 10 / 2 = 5, nested division and division by zero.
 - [ ] AssignmentTests
   - Environment updates, reassignment and illegal assignments.
