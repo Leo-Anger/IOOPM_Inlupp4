@@ -198,4 +198,689 @@ public class ASTTest {
             assertEquals(n, n.eval(env));
         }
     }
+
+    @Nested
+    class AdditionTest {
+
+        private Constant lhs;
+        private Constant rhs;
+        private Addition a;
+
+        @BeforeEach
+        void setUp() {
+            lhs = new Constant(2);
+            rhs = new Constant(3);
+            a = new Addition(lhs, rhs);
+        }
+
+        @Test
+        void testGetValue() {
+           assertThrows(RuntimeException.class, a::getValue); 
+        }
+
+        @Test
+        void testIsConstant() {
+            assertFalse(a.isConstant());
+
+        }
+        @Test
+        void testGetName() {
+            assertEquals("+", a.getName());
+        }
+
+        @Test
+        void testIsCommand() {
+            assertFalse(a.isCommand());
+        }
+
+        @Test
+        void testGetPriority() {
+            assertEquals(10, a.getPriority());
+        }
+
+        @Test
+        void testToString() {
+            assertEquals("2 + 3", a.toString());
+        }
+
+        @Test
+        void testEquals() {
+            assertEquals(a, new Addition(new Constant(2), new Constant(3)));
+            assertNotEquals(a, new Addition(new Constant(1), new Constant(3)));
+            assertNotEquals(a, new Addition(new Constant(2), new Constant(4)));
+            assertNotEquals(a, null);
+        }
+
+        @Test
+        void testEval() {
+            assertEquals(new Constant(5), a.eval(env));
+
+        }
+    }
+
+    @Nested
+    class BLANK {
+
+        @BeforeEach()
+        void setUp() {
+
+        }
+
+        @Test
+        void testGetValue() {
+
+        }
+
+        @Test
+        void testIsConstant() {
+
+        }
+        @Test
+        void testGetName() {
+
+        }
+
+        @Test
+        void testIsCommand() {
+
+        }
+
+        @Test
+        void testGetPriority() {
+
+        }
+
+        @Test
+        void testToString() {
+
+        }
+
+        @Test
+        void testEquals() {
+
+        }
+
+        @Test
+        void testEval() {
+
+        }
+    }
+
+    @Nested
+    class BLANK {
+
+        @BeforeEach()
+        void setUp() {
+
+        }
+
+        @Test
+        void testGetValue() {
+
+        }
+
+        @Test
+        void testIsConstant() {
+
+        }
+        @Test
+        void testGetName() {
+
+        }
+
+        @Test
+        void testIsCommand() {
+
+        }
+
+        @Test
+        void testGetPriority() {
+
+        }
+
+        @Test
+        void testToString() {
+
+        }
+
+        @Test
+        void testEquals() {
+
+        }
+
+        @Test
+        void testEval() {
+
+        }
+    }
+
+    @Nested
+    class BLANK {
+
+        @BeforeEach()
+        void setUp() {
+
+        }
+
+        @Test
+        void testGetValue() {
+
+        }
+
+        @Test
+        void testIsConstant() {
+
+        }
+        @Test
+        void testGetName() {
+
+        }
+
+        @Test
+        void testIsCommand() {
+
+        }
+
+        @Test
+        void testGetPriority() {
+
+        }
+
+        @Test
+        void testToString() {
+
+        }
+
+        @Test
+        void testEquals() {
+
+        }
+
+        @Test
+        void testEval() {
+
+        }
+    }
+
+    @Nested
+    class BLANK {
+
+        @BeforeEach()
+        void setUp() {
+
+        }
+
+        @Test
+        void testGetValue() {
+
+        }
+
+        @Test
+        void testIsConstant() {
+
+        }
+        @Test
+        void testGetName() {
+
+        }
+
+        @Test
+        void testIsCommand() {
+
+        }
+
+        @Test
+        void testGetPriority() {
+
+        }
+
+        @Test
+        void testToString() {
+
+        }
+
+        @Test
+        void testEquals() {
+
+        }
+
+        @Test
+        void testEval() {
+
+        }
+    }
+
+    @Nested
+    class BLANK {
+
+        @BeforeEach()
+        void setUp() {
+
+        }
+
+        @Test
+        void testGetValue() {
+
+        }
+
+        @Test
+        void testIsConstant() {
+
+        }
+        @Test
+        void testGetName() {
+
+        }
+
+        @Test
+        void testIsCommand() {
+
+        }
+
+        @Test
+        void testGetPriority() {
+
+        }
+
+        @Test
+        void testToString() {
+
+        }
+
+        @Test
+        void testEquals() {
+
+        }
+
+        @Test
+        void testEval() {
+
+        }
+    }
+
+    @Nested
+    class BLANK {
+
+        @BeforeEach()
+        void setUp() {
+
+        }
+
+        @Test
+        void testGetValue() {
+
+        }
+
+        @Test
+        void testIsConstant() {
+
+        }
+        @Test
+        void testGetName() {
+
+        }
+
+        @Test
+        void testIsCommand() {
+
+        }
+
+        @Test
+        void testGetPriority() {
+
+        }
+
+        @Test
+        void testToString() {
+
+        }
+
+        @Test
+        void testEquals() {
+
+        }
+
+        @Test
+        void testEval() {
+
+        }
+    }
+
+    @Nested
+    class BLANK {
+
+        @BeforeEach()
+        void setUp() {
+
+        }
+
+        @Test
+        void testGetValue() {
+
+        }
+
+        @Test
+        void testIsConstant() {
+
+        }
+        @Test
+        void testGetName() {
+
+        }
+
+        @Test
+        void testIsCommand() {
+
+        }
+
+        @Test
+        void testGetPriority() {
+
+        }
+
+        @Test
+        void testToString() {
+
+        }
+
+        @Test
+        void testEquals() {
+
+        }
+
+        @Test
+        void testEval() {
+
+        }
+    }
+
+    @Nested
+    class BLANK {
+
+        @BeforeEach()
+        void setUp() {
+
+        }
+
+        @Test
+        void testGetValue() {
+
+        }
+
+        @Test
+        void testIsConstant() {
+
+        }
+        @Test
+        void testGetName() {
+
+        }
+
+        @Test
+        void testIsCommand() {
+
+        }
+
+        @Test
+        void testGetPriority() {
+
+        }
+
+        @Test
+        void testToString() {
+
+        }
+
+        @Test
+        void testEquals() {
+
+        }
+
+        @Test
+        void testEval() {
+
+        }
+    }
+
+    @Nested
+    class BLANK {
+
+        @BeforeEach()
+        void setUp() {
+
+        }
+
+        @Test
+        void testGetValue() {
+
+        }
+
+        @Test
+        void testIsConstant() {
+
+        }
+        @Test
+        void testGetName() {
+
+        }
+
+        @Test
+        void testIsCommand() {
+
+        }
+
+        @Test
+        void testGetPriority() {
+
+        }
+
+        @Test
+        void testToString() {
+
+        }
+
+        @Test
+        void testEquals() {
+
+        }
+
+        @Test
+        void testEval() {
+
+        }
+    }
+
+    @Nested
+    class BLANK {
+
+        @BeforeEach()
+        void setUp() {
+
+        }
+
+        @Test
+        void testGetValue() {
+
+        }
+
+        @Test
+        void testIsConstant() {
+
+        }
+        @Test
+        void testGetName() {
+
+        }
+
+        @Test
+        void testIsCommand() {
+
+        }
+
+        @Test
+        void testGetPriority() {
+
+        }
+
+        @Test
+        void testToString() {
+
+        }
+
+        @Test
+        void testEquals() {
+
+        }
+
+        @Test
+        void testEval() {
+
+        }
+    }
+
+    @Nested
+    class BLANK {
+
+        @BeforeEach()
+        void setUp() {
+
+        }
+
+        @Test
+        void testGetValue() {
+
+        }
+
+        @Test
+        void testIsConstant() {
+
+        }
+        @Test
+        void testGetName() {
+
+        }
+
+        @Test
+        void testIsCommand() {
+
+        }
+
+        @Test
+        void testGetPriority() {
+
+        }
+
+        @Test
+        void testToString() {
+
+        }
+
+        @Test
+        void testEquals() {
+
+        }
+
+        @Test
+        void testEval() {
+
+        }
+    }
+
+    @Nested
+    class BLANK {
+
+        @BeforeEach()
+        void setUp() {
+
+        }
+
+        @Test
+        void testGetValue() {
+
+        }
+
+        @Test
+        void testIsConstant() {
+
+        }
+        @Test
+        void testGetName() {
+
+        }
+
+        @Test
+        void testIsCommand() {
+
+        }
+
+        @Test
+        void testGetPriority() {
+
+        }
+
+        @Test
+        void testToString() {
+
+        }
+
+        @Test
+        void testEquals() {
+
+        }
+
+        @Test
+        void testEval() {
+
+        }
+    }
+
+    @Nested
+    class BLANK {
+
+        @BeforeEach()
+        void setUp() {
+
+        }
+
+        @Test
+        void testGetValue() {
+
+        }
+
+        @Test
+        void testIsConstant() {
+
+        }
+        @Test
+        void testGetName() {
+
+        }
+
+        @Test
+        void testIsCommand() {
+
+        }
+
+        @Test
+        void testGetPriority() {
+
+        }
+
+        @Test
+        void testToString() {
+
+        }
+
+        @Test
+        void testEquals() {
+
+        }
+
+        @Test
+        void testEval() {
+
+        }
+    }
+
 }
+
